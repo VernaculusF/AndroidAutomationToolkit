@@ -1,0 +1,10 @@
+{
+  "api_key": "YOUR_2CAPTCHA_API_KEY",
+  "adb_device": "",
+  "adb_path": "C:\\platform-tools\\adb.exe",
+  "tesseract_path": "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+  "cdp_port": 9222,
+  "check_interval": 1,
+  "use_color_detection": false,
+  "debug": true
+}
