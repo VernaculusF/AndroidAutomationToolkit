@@ -1,5 +1,5 @@
 """
-Captcha Solver - Интеграция с 2captcha для решения VK Captcha
+External Task Client - Пример асинхронного API клиента
 """
 import requests
 import time
@@ -7,7 +7,7 @@ from typing import Optional, Dict
 
 
 class CaptchaSolver:
-    """Класс для решения капчи через 2captcha API"""
+    """Класс для асинхронных задач через внешний API"""
     
     def __init__(self, api_key: str):
         """

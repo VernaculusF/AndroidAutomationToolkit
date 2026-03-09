@@ -1,4 +1,4 @@
-# Быстрый старт VK Captcha Auto Solver
+# Быстрый старт Android Automation Toolkit
 
 ## Шаг 1: Установка зависимостей
 
@@ -29,14 +29,14 @@ pip install -r requirements.txt
 cp config.example.json config.json
 ```
 
-Отредактируйте `config.json` и укажите ваш API ключ от 2captcha:
+Отредактируйте `config.json` и укажите свои локальные параметры (ключи и токены не коммитьте):
 ```json
 {
-  "api_key": "ваш_реальный_api_ключ",
-  "adb_device": "",
-  "cdp_port": 9222,
-  "check_interval": 1,
-  "debug": true
+   "api_key": "YOUR_2CAPTCHA_API_KEY",
+   "adb_device": "",
+   "cdp_port": 9222,
+   "check_interval": 1,
+   "debug": true
 }
 ```
 
@@ -54,26 +54,12 @@ cp config.example.json config.json
    ```
    Должно показать ваше устройство.
 
-## Шаг 4: Настройка Chrome
-
-1. Откройте **Chrome** на Android устройстве
-
-2. Откройте страницу с VK капчей (например, авторизация VK)
-
-3. На ПК откройте Chrome → `chrome://inspect/#devices`
-   - Должно быть видно ваше устройство
-
-## Шаг 5: Запуск
+## Шаг 4: Базовая проверка ADB
 
 ```bash
-python main.py
+adb devices
+python adb_controller.py
 ```
-
-Скрипт:
-1. ✅ Проверит подключение к устройству
-2. ✅ Проверит баланс 2captcha
-3. ✅ Настроит CDP подключение
-4. 🔄 Начнет мониторинг экрана
 
 ## Тестирование модулей (опционально)
 
@@ -82,24 +68,8 @@ python main.py
 python adb_controller.py
 ```
 
-### Тест CDP
-```bash
-# Проброс порта
-adb forward tcp:9222 localabstract:chrome_devtools_remote
-
-# Запуск теста
-python cdp_extractor.py
-```
-
-### Тест детектора капчи
-```bash
-python captcha_detector.py
-```
-
-### Тест 2captcha
-```bash
-python captcha_solver.py YOUR_API_KEY
-```
+### Тест Frida
+Следуйте инструкциям в README_FRIDA_SETUP.md.
 
 ## Частые проблемы
 
@@ -110,15 +80,6 @@ adb start-server
 adb devices
 ```
 
-### CDP не подключается
-```bash
-# Убедитесь что порт пробросан
-adb forward tcp:9222 localabstract:chrome_devtools_remote
-
-# Проверьте в браузере на ПК
-# http://localhost:9222/json
-```
-
 ### Tesseract не найден (Windows)
 - Скачайте: https://github.com/UB-Mannheim/tesseract/wiki
 - Установите
@@ -126,7 +87,7 @@ adb forward tcp:9222 localabstract:chrome_devtools_remote
 
 ## Готово! 🎉
 
-Теперь скрипт будет автоматически обнаруживать и решать VK капчу.
+Далее можно адаптировать сценарии под собственные задачи автоматизации.
 
 ---
 

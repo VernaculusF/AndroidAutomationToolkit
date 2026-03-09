@@ -1,5 +1,9 @@
 {
   "api_key": "YOUR_2CAPTCHA_API_KEY",
+  "vk_access_token": "YOUR_VK_ACCESS_TOKEN",
+  "vk_protected_key": "YOUR_VK_PROTECTED_KEY",
+  "ext_proxy": "login:password@ip:port",
+  "ext_proxy_type": "http",
   "adb_device": "",
   "adb_path": "C:\\platform-tools\\adb.exe",
   "tesseract_path": "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",

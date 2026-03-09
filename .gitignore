@@ -13,5 +13,6 @@ dist/
 .idea/
 *.log
 config.json
+vk_web_solver/config.json
 .env
 screenshots/

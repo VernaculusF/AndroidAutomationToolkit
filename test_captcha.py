@@ -1,5 +1,5 @@
 """
-test_captcha.py — Тест решения капчи через captcha.force
+test_captcha.py — Legacy тестовый сценарий (для внутреннего использования)
 
 Алгоритм:
   1. Вызвать VK API captcha.force → получить ошибку 14 с captcha_sid + captcha_img
