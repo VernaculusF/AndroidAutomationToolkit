@@ -1,51 +1,57 @@
-# Android Automation Toolkit (Portfolio Edition)
+# Android Automation Toolkit
 
-Набор инструментов для автоматизации Android-устройств и инструментирования WebView-потоков.
-Проект демонстрирует работу с ADB, Frida, конфигами, таймаутами, логированием и отказоустойчивостью.
+Набор Python- и JavaScript-инструментов для управления Android через ADB и инструментирования приложений через Frida. В репозитории также находятся клиенты для передачи CAPTCHA во внешний сервис распознавания.
 
-## Что здесь показано
+## Возможности
 
-- Управление устройством через ADB (скриншоты, тап/свайп, UI-дампы).
-- Инструментирование WebView через Frida и перехват JS-событий.
-- Шаблон интеграции с внешним API для асинхронных задач.
-- Единый конфиг, безопасные дефолты, .gitignore для секретов.
+- `adb_controller.py` выполняет снимки экрана, нажатия, жесты и выгрузку дерева интерфейса через ADB.
+- `frida_hook.js` перехватывает события и данные WebView в процессе Android-приложения.
+- `frida_captcha_solver.py` загружает Frida-хук и связывает полученные данные с внешним API распознавания.
+- `captcha_solver.py` создаёт задачи 2Captcha и опрашивает API до получения результата.
+- `test_captcha.py` содержит демонстрационный сценарий обработки CAPTCHA.
+- `vk_web_solver/` содержит отдельный экспериментальный Web-решатель.
 
-## Быстрый старт (безопасный)
+## Стек
 
-1) Установить зависимости:
+- Python 3
+- JavaScript
+- Android Debug Bridge
+- Frida
+- Requests
+- OpenCV, Pillow и Tesseract
+
+## Быстрый старт
+
+Установите Android SDK Platform Tools, Python и зависимости:
+
 ```bash
+git clone https://github.com/VernaculusF/AndroidAutomationToolkit.git
+cd AndroidAutomationToolkit
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-```
-
-2) Создать конфиг:
-```bash
 cp config.example.json config.json
-```
-
-3) Проверить ADB:
-```bash
 adb devices
 python adb_controller.py
 ```
 
-## Структура
+Для сценариев Frida установите соответствующие Python-зависимости и совместимый `frida-server` на тестовое устройство. Дополнительные команды приведены в `README_FRIDA_SETUP.md` и `QUICKSTART.md`. Не добавляйте ключи API, прокси и локальный `config.json` в Git.
 
+## Структура проекта
+
+```text
+adb_controller.py         управление устройством через ADB
+captcha_solver.py         клиент внешнего API распознавания
+frida_captcha_solver.py   Frida-клиент и обработка событий
+frida_hook.js             JavaScript-хуки для WebView
+test_captcha.py           демонстрационный сценарий
+config.example.json       пример конфигурации
+vk_web_solver/            экспериментальный Web-решатель
+QUICKSTART.md             дополнительные команды запуска
+README_FRIDA_SETUP.md     настройка Frida
 ```
-├── adb_controller.py        # ADB утилиты: скриншот, tap/swipe, UI dump
-├── frida_hook.js            # Пример WebView hooks (JS)
-├── frida_captcha_solver.py  # Пример Frida-клиента с внешним API
-├── captcha_solver.py        # Пример асинхронного API клиента
-├── test_captcha.py          # Демонстрационный сценарий (можно адаптировать)
-├── config.example.json      # Шаблон конфигурации
-├── QUICKSTART.md            # Быстрый запуск
-└── README_FRIDA_SETUP.md    # Frida настройка и запуск
-```
 
-## Безопасность и публикация
-
-- Реальные ключи, токены и прокси не хранятся в репозитории.
-- Локальные конфиги игнорируются через .gitignore.
-- При случайной утечке ключей их нужно отозвать и заменить.
+Инструменты следует запускать только на устройствах и приложениях, для тестирования которых у пользователя есть разрешение. Доступность сценариев зависит от версии Android, приложения, Frida и внешнего API.
 
 ## Лицензия
 

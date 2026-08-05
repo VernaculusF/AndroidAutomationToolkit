@@ -17,6 +17,9 @@ config.json
 vk_web_solver/config.json
 .env
 screenshots/
+downloaded_files/
+captcha_preview*.png
+*.png
 
 # Testing
 .pytest_cache/
