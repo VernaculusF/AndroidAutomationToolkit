@@ -1,28 +1,28 @@
 # Android Automation Toolkit
 
-Набор Python- и JavaScript-инструментов для управления Android через ADB и инструментирования приложений через Frida. В репозитории также находятся клиенты для передачи CAPTCHA во внешний сервис распознавания.
+A collection of Python and JavaScript tools for controlling Android devices through ADB and instrumenting applications with Frida. The repository also includes clients that submit CAPTCHA tasks to an external recognition service.
 
-## Возможности
+## Features
 
-- `adb_controller.py` выполняет снимки экрана, нажатия, жесты и выгрузку дерева интерфейса через ADB.
-- `frida_hook.js` перехватывает события и данные WebView в процессе Android-приложения.
-- `frida_captcha_solver.py` загружает Frida-хук и связывает полученные данные с внешним API распознавания.
-- `captcha_solver.py` создаёт задачи 2Captcha и опрашивает API до получения результата.
-- `test_captcha.py` содержит демонстрационный сценарий обработки CAPTCHA.
-- `vk_web_solver/` содержит отдельный экспериментальный Web-решатель.
+- `adb_controller.py` captures screenshots, performs taps and gestures, and exports the UI hierarchy through ADB.
+- `frida_hook.js` intercepts WebView events and data in an Android application process.
+- `frida_captcha_solver.py` loads the Frida hook and sends captured data to an external recognition API.
+- `captcha_solver.py` creates 2Captcha tasks and polls the API for results.
+- `test_captcha.py` provides a sample CAPTCHA-processing workflow.
+- `vk_web_solver/` contains a separate experimental browser-based solver.
 
-## Стек
+## Stack
 
 - Python 3
 - JavaScript
 - Android Debug Bridge
 - Frida
 - Requests
-- OpenCV, Pillow и Tesseract
+- OpenCV, Pillow, and Tesseract
 
-## Быстрый старт
+## Quick start
 
-Установите Android SDK Platform Tools, Python и зависимости:
+Install Android SDK Platform Tools, Python, and the project dependencies:
 
 ```bash
 git clone https://github.com/VernaculusF/AndroidAutomationToolkit.git
@@ -35,24 +35,22 @@ adb devices
 python adb_controller.py
 ```
 
-Для сценариев Frida установите соответствующие Python-зависимости и совместимый `frida-server` на тестовое устройство. Дополнительные команды приведены в `README_FRIDA_SETUP.md` и `QUICKSTART.md`. Не добавляйте ключи API, прокси и локальный `config.json` в Git.
+Frida workflows require the corresponding Python packages and a compatible `frida-server` on the test device. Do not commit API keys, proxies, or the local `config.json` file.
 
-## Структура проекта
+Use these tools only on devices and applications that you are authorized to test. Compatibility depends on the Android, application, Frida, and external API versions.
+
+## Project structure
 
 ```text
-adb_controller.py         управление устройством через ADB
-captcha_solver.py         клиент внешнего API распознавания
-frida_captcha_solver.py   Frida-клиент и обработка событий
-frida_hook.js             JavaScript-хуки для WebView
-test_captcha.py           демонстрационный сценарий
-config.example.json       пример конфигурации
-vk_web_solver/            экспериментальный Web-решатель
-QUICKSTART.md             дополнительные команды запуска
-README_FRIDA_SETUP.md     настройка Frida
+adb_controller.py         ADB device control
+captcha_solver.py         External recognition API client
+frida_captcha_solver.py   Frida client and event processing
+frida_hook.js             WebView JavaScript hooks
+test_captcha.py           Example workflow
+config.example.json       Configuration template
+vk_web_solver/            Experimental browser-based solver
 ```
 
-Инструменты следует запускать только на устройствах и приложениях, для тестирования которых у пользователя есть разрешение. Доступность сценариев зависит от версии Android, приложения, Frida и внешнего API.
-
-## Лицензия
+## License
 
 MIT
